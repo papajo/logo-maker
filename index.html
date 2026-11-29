@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signature Logo Maker — free, no watermark</title>
+<meta name="description" content="Type your name, get 24 signature-style logos and monograms. Free high-res PNG downloads, transparent backgrounds, no watermark, no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Parisienne&family=Alex+Brush&family=Pinyon+Script&family=Sacramento&family=Dancing+Script:wght@500&family=Mrs+Saint+Delafield&family=Playfair+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f8fafc;--accent:#7c3aed;--accent2:#db2777}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.08;margin:8px 0 6px;text-align:center;font-weight:800;letter-spacing:-.02em}
+.sub{text-align:center;color:var(--muted);margin:0 0 20px}
+.free{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+.free span{font-size:13px;background:linear-gradient(90deg,#f3e8ff,#fce7f3);color:#6b21a8;padding:6px 10px;border-radius:999px;font-weight:600}
+.panel{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--soft);margin-bottom:26px}
+label{display:block;font-size:13px;font-weight:600;color:#374151;margin:12px 0 6px}
+input[type=text]{width:100%;font-size:18px;padding:12px 14px;border:1px solid #d1d5db;border-radius:12px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid #d1d5db;background:#fff;border-radius:12px;padding:8px 12px;font-size:22px;cursor:pointer;color:var(--ink);min-width:92px}
+.chip small{display:block;font:500 10px Inter,sans-serif;color:var(--muted);margin-top:2px}
+.chip.on{border-color:var(--accent);box-shadow:0 0 0 2px #ddd6fe}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid #d1d5db;background:#fff;border-radius:10px;padding:8px 12px;font:600 13px Inter,sans-serif;color:#374151;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{width:100%}
+h2{font-size:22px;text-align:center;margin:30px 0 14px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.stage{aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;
+ background-color:#fff;background-image:linear-gradient(#f1f5f9 1px,transparent 1px),linear-gradient(90deg,#f1f5f9 1px,transparent 1px);background-size:24px 24px}
+.stage.sq{aspect-ratio:1/1}
+.stage canvas{width:100%;height:100%;display:block}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--soft);border-top:1px solid var(--line)}
+.foot b{font-size:14px;font-weight:600;color:#4b5563}
+.foot .btns{display:flex;gap:6px}
+.dl{border:1px solid #d1d5db;background:#fff;border-radius:9px;padding:7px 10px;font:600 12px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.dl:active{transform:scale(.97)}
+.custom{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:13px;color:#4b5563}
+.custom input{width:38px;height:30px;border:none;background:none;padding:0}
+.mock{border-radius:22px;padding:22px 16px;margin-bottom:18px}
+.mock h3{text-align:center;margin:0 0 16px;font-size:18px}
+.bcard{max-width:420px;margin:0 auto;background:#fff;border-radius:12px;padding:26px 22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.15);transform:rotate(-1.5deg)}
+.bcard img{display:block;max-width:78%;max-height:90px;margin:6px auto 18px}
+.bcard hr{border:none;border-top:1px solid #e5e7eb;margin:0 0 12px}
+.bcard p{margin:4px 0;font-size:14px;color:#374151}
+.store{max-width:520px;margin:0 auto;aspect-ratio:16/10;border-radius:14px;position:relative;overflow:hidden;
+ background:linear-gradient(180deg,#9fb4c9 0%,#56708c 45%,#1f2b3a 100%)}
+.store:before{content:"";position:absolute;inset:18% 0 0 0;background:
+ repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.12) 18px 20px),
+ repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.25) 22px 24px);
+ clip-path:polygon(0 30%,35% 0,35% 100%,0 100%,0 30%,65% 100%,65% 0,100% 25%,100% 100%,65% 100%)}
+.plate{position:absolute;left:14%;right:14%;top:28%;bottom:22%;background:linear-gradient(180deg,#fff,#f1f1f1);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.plate img{max-width:82%;max-height:70%}
+.social{max-width:420px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.social .cover{height:110px;background:linear-gradient(90deg,#a855f7,#ec4899)}
+.social .av{width:96px;height:96px;border-radius:50%;margin:-48px auto 8px;border:4px solid #fff;overflow:hidden;background:#111827}
+.social .av img{width:100%;height:100%;display:block}
+.social .nm{text-align:center;padding:0 16px 18px}
+.social .nm img{max-width:70%;max-height:60px}
+.sig{max-width:460px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);font-size:14px;color:#374151}
+.sig img{max-width:220px;max-height:70px;display:block;margin:8px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center}
+.big{border:none;border-radius:999px;padding:15px 26px;font:700 17px Inter,sans-serif;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));cursor:pointer;width:min(440px,100%)}
+.big[disabled]{opacity:.6}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Signature Logo Maker</h1>
+  <p class="sub">Type your name. Get 24 logos and monograms. Download them all, free.</p>
+  <div class="free"><span>No watermark</span><span>No sign-up</span><span>Transparent PNGs</span><span>High-res 3000px</span><span>Yours to use</span></div>
+
+  <div class="panel">
+    <div class="row">
+      <div><label for="name">Your name or brand</label><input id="name" type="text" maxlength="40" autocomplete="off" value="Padmanabha Joshi"></div>
+      <div><label for="ini">Initials (monogram)</label><input id="ini" type="text" maxlength="4" autocomplete="off" value="PJ"></div>
+    </div>
+    <label>Style</label>
+    <div class="chips" id="fonts"></div>
+    <div class="row">
+      <div><label>Letters</label><div class="seg" id="caseSeg">
+        <button data-v="asis">As typed</button><button data-v="lower">lowercase</button><button data-v="title">Title Case</button><button data-v="upper">CAPS</button></div></div>
+      <div><label>Spaces</label><div class="seg" id="joinSeg">
+        <button data-v="keep">Keep spaces</button><button data-v="join">Join words</button></div></div>
+    </div>
+    <label for="thick">Ink weight</label>
+    <input id="thick" type="range" min="0" max="4" step="0.5" value="0">
+  </div>
+
+  <h2>Solid &amp; Transparent</h2>
+  <div class="grid" id="g-solid"></div>
+  <h2>Gradients</h2>
+  <div class="grid" id="g-grad"></div>
+  <h2>Your Initials</h2>
+  <div class="grid" id="g-mono"></div>
+
+  <h2>See It in Action</h2>
+  <div class="mock" style="background:linear-gradient(180deg,#f3f4f6,#e5e7eb)">
+    <h3>Business Card</h3>
+    <div class="bcard"><img id="m-card" alt="logo"><hr>
+      <p id="c-email"></p><p id="c-phone"></p><p id="c-web"></p></div>
+    <div class="row" style="max-width:520px;margin:18px auto 0">
+      <div><label for="f-email">Email</label><input id="f-email" type="text" value="hello@yourname.com"></div>
+      <div><label for="f-phone">Phone</label><input id="f-phone" type="text" value="(555) 123-4567"></div>
+    </div>
+    <div style="max-width:520px;margin:0 auto"><label for="f-web">Website</label><input id="f-web" type="text" value="www.yourname.com"></div>
+  </div>
+  <div class="mock" style="background:linear-gradient(180deg,#dbeafe,#bfdbfe)">
+    <h3>Building Sign</h3>
+    <div class="store"><div class="plate"><img id="m-store" alt="logo"></div></div>
+  </div>
+  <div class="mock" style="background:linear-gradient(180deg,#fdf2f8,#fce7f3)">
+    <h3>Social Profile</h3>
+    <div class="social"><div class="cover"></div><div class="av"><img id="m-av" alt="monogram"></div><div class="nm"><img id="m-social" alt="logo"></div></div>
+  </div>
+  <div class="mock" style="background:linear-gradient(180deg,#ecfdf5,#d1fae5)">
+    <h3>Email Signature</h3>
+    <div class="sig">Thanks so much,<img id="m-sig" alt="logo"><span id="s-line" style="color:#6b7280"></span></div>
+  </div>
+  <p class="note">Fonts are free Google Fonts under the SIL Open Font License, so the logos are yours to use, including for business. Trademarking a logo is a separate step.</p>
+</div>
+
+<div class="bar"><button class="big" id="all">Download all 24 (ZIP) &rarr;</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const FONTS = [
+  ["Great Vibes","Elegant"],["Allura","Light"],["Parisienne","Classic"],["Alex Brush","Brush"],
+  ["Pinyon Script","Formal"],["Sacramento","Thin"],["Mrs Saint Delafield","Signature"],["Dancing Script","Casual"],
+  ["Playfair Display","Serif italic"],["Cormorant Garamond","Luxury"],["Montserrat","Modern"]
+];
+const ITALIC = {"Playfair Display":"italic ","Cormorant Garamond":"italic 500 "};
+const DARK = "#111827";
+// kind: name | mono. fill: string color or array of stops. bg: color shown behind / used for "with background" export (null = white). badge for monos.
+const V = [
+  {g:"solid",id:"classic-black",label:"Classic Black",fill:DARK},
+  {g:"solid",id:"classic-white",label:"Classic White",fill:"#ffffff",bg:DARK},
+  {g:"solid",id:"ocean-teal",label:"Ocean Teal",fill:"#0f766e"},
+  {g:"solid",id:"rose-gold",label:"Rose Gold",fill:"#b76e79"},
+  {g:"solid",id:"crimson",label:"Crimson",fill:"#be123c"},
+  {g:"solid",id:"charcoal",label:"Charcoal",fill:"#374151"},
+  {g:"solid",id:"electric-blue",label:"Electric Blue",fill:"#2563eb"},
+  {g:"solid",id:"forest-green",label:"Forest Green",fill:"#15803d"},
+  {g:"solid",id:"deep-indigo",label:"Deep Indigo",fill:"#312e81"},
+  {g:"solid",id:"chocolate",label:"Chocolate",fill:"#7c3f1d"},
+  {g:"solid",id:"custom",label:"Your Colours",fill:"#7c3aed",bg:"#fef3c7",custom:true},
+  {g:"grad",id:"purple-haze",label:"Purple Haze",fill:["#a855f7","#ec4899"]},
+  {g:"grad",id:"ocean-breeze",label:"Ocean Breeze",fill:["#06b6d4","#3b82f6"]},
+  {g:"grad",id:"sunset",label:"Sunset",fill:["#f59e0b","#ef4444"]},
+  {g:"grad",id:"mint",label:"Mint",fill:["#10b981","#06b6d4"]},
+  {g:"grad",id:"midnight",label:"Midnight",fill:["#1e3a8a","#7c3aed"]},
+  {g:"grad",id:"gold-foil",label:"Gold Foil",fill:["#a87b22","#f3d98b","#b8862b","#f7e3a3","#9c6f1c"]},
+  {g:"grad",id:"gold-on-black",label:"Gold on Black",fill:["#a87b22","#f3d98b","#b8862b","#f7e3a3","#9c6f1c"],bg:"#0b0b0f"},
+  {g:"mono",id:"mono-white-black",label:"White on Black",fill:"#ffffff",bg:DARK,badge:"none"},
+  {g:"mono",id:"mono-black-white",label:"Black on White",fill:DARK,badge:"none"},
+  {g:"mono",id:"mono-circle",label:"Circle Badge",fill:DARK,badge:"circle"},
+  {g:"mono",id:"mono-frame",label:"Framed",fill:"#7c3f1d",badge:"frame"},
+  {g:"mono",id:"mono-gold",label:"Gold Seal",fill:["#a87b22","#f3d98b","#b8862b","#f7e3a3","#9c6f1c"],bg:"#0b0b0f",badge:"circle"},
+  {g:"mono",id:"mono-haze",label:"Purple Haze",fill:["#a855f7","#ec4899"],badge:"none"}
+];
+
+const KEY = "sig-logo-maker-v1";
+const S = Object.assign({name:"Padmanabha Joshi",ini:"PJ",font:"Great Vibes",cs:"asis",join:"keep",thick:0,
+  email:"hello@yourname.com",phone:"(555) 123-4567",web:"www.yourname.com",cFill:"#7c3aed",cBg:"#fef3c7",iniTouched:false},
+  (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function displayName(){
+  let t=(S.name||"").trim()||"Your Name";
+  if(S.cs==="lower")t=t.toLowerCase();
+  else if(S.cs==="upper")t=t.toUpperCase();
+  else if(S.cs==="title")t=t.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
+  if(S.join==="join")t=t.replace(/\s+/g,"");
+  return t;
+}
+function autoInitials(n){return (n||"").trim().split(/\s+/).filter(Boolean).slice(0,3).map(w=>w[0].toUpperCase()).join("")||"A";}
+function iniText(){return (S.ini||"").trim()||autoInitials(S.name);}
+function fontStr(size,font){return (ITALIC[font]||"")+size+"px \""+font+"\", cursive";}
+
+function paintFill(ctx,fill,x0,y0,x1,y1){
+  if(typeof fill==="string")return fill;
+  const g=ctx.createLinearGradient(x0,y0,x1,y1);
+  fill.forEach((c,i)=>g.addColorStop(i/(fill.length-1),c));
+  return g;
+}
+function measure(ctx,text){
+  const m=ctx.measureText(text);
+  const L=m.actualBoundingBoxLeft||0,R=m.actualBoundingBoxRight||m.width,A=m.actualBoundingBoxAscent||0,D=m.actualBoundingBoxDescent||0;
+  return {L,R,A,D,w:L+R,h:A+D};
+}
+// draw text centred inside box (cx,cy,maxW,maxH). Returns nothing.
+function drawFitted(ctx,text,font,fill,cx,cy,maxW,maxH,thick){
+  let size=200; ctx.font=fontStr(size,font);
+  let m=measure(ctx,text);
+  const sc=Math.min(maxW/Math.max(m.w,1),maxH/Math.max(m.h,1));
+  size=Math.max(4,size*sc); ctx.font=fontStr(size,font); m=measure(ctx,text);
+  const x=cx-(m.R-m.L)/2, y=cy+(m.A-m.D)/2;
+  const style=paintFill(ctx,fill,x-m.L,y-m.A,x+m.R,y+m.D);
+  ctx.fillStyle=style; ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+  ctx.fillText(text,x,y);
+  if(thick>0){ctx.strokeStyle=style;ctx.lineJoin="round";ctx.lineWidth=size*0.006*thick;ctx.strokeText(text,x,y);}
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function variantFill(v){return v.custom?S.cFill:v.fill;}
+function variantBg(v){return v.custom?S.cBg:(v.bg||null);}
+
+// Render a variant to a canvas. withBg: paint background. W,H canvas size.
+function render(v,W,H,withBg){
+  const c=document.createElement("canvas"); c.width=W; c.height=H;
+  const ctx=c.getContext("2d");
+  const bg=variantBg(v), fill=variantFill(v);
+  if(withBg){ctx.fillStyle=bg||"#ffffff";ctx.fillRect(0,0,W,H);}
+  if(v.g!=="mono"){
+    drawFitted(ctx,displayName(),S.font,fill,W/2,H/2,W*0.86,H*0.56,S.thick);
+  }else{
+    const s=Math.min(W,H);
+    if(v.badge==="circle"){
+      const st=paintFill(ctx,fill,W/2-s*.4,H/2-s*.4,W/2+s*.4,H/2+s*.4);
+      ctx.strokeStyle=st;ctx.lineWidth=s*0.014;ctx.beginPath();ctx.arc(W/2,H/2,s*0.42,0,Math.PI*2);ctx.stroke();
+      ctx.lineWidth=s*0.005;ctx.beginPath();ctx.arc(W/2,H/2,s*0.385,0,Math.PI*2);ctx.stroke();
+      drawFitted(ctx,iniText(),S.font,fill,W/2,H/2,s*0.52,s*0.44,S.thick);
+    }else if(v.badge==="frame"){
+      const st=paintFill(ctx,fill,0,0,W,H);
+      ctx.strokeStyle=st;ctx.lineWidth=s*0.012;rr(ctx,W/2-s*.4,H/2-s*.4,s*.8,s*.8,s*.02);ctx.stroke();
+      ctx.lineWidth=s*0.004;rr(ctx,W/2-s*.36,H/2-s*.36,s*.72,s*.72,s*.015);ctx.stroke();
+      drawFitted(ctx,iniText(),S.font,fill,W/2,H/2,s*0.56,s*0.48,S.thick);
+    }else{
+      drawFitted(ctx,iniText(),S.font,fill,W/2,H/2,s*0.7,s*0.56,S.thick);
+    }
+  }
+  return c;
+}
+// crop transparent edges + padding (for name logos without bg)
+function trim(c,padFrac){
+  const ctx=c.getContext("2d"),W=c.width,H=c.height,d=ctx.getImageData(0,0,W,H).data;
+  let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y+=2){const row=y*W*4;for(let x=0;x<W;x+=2){if(d[row+x*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}}
+  if(x1<0)return c;
+  const p=Math.round(Math.max(x1-x0,y1-y0)*padFrac);
+  x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(W-1,x1+p);y1=Math.min(H-1,y1+p);
+  const o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;
+  o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+  return o;
+}
+function exportCanvas(v,withBg){
+  if(v.g==="mono") return render(v,2000,2000,withBg);
+  const c=render(v,3600,1800,withBg);
+  return withBg?c:trim(c,0.06);
+}
+const slug=()=>(displayName().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"logo");
+function toBlob(c){return new Promise(r=>c.toBlob(r,"image/png"));}
+function saveBlob(blob,name){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200);}
+
+// ---------- tiny ZIP writer (store, no compression) ----------
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const cd=new DataView(new ArrayBuffer(46));
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,0,true);
+    cd.setUint16(12,0,true);cd.setUint16(14,0x21,true);cd.setUint32(16,crc,true);cd.setUint32(20,sz,true);cd.setUint32(24,sz,true);
+    cd.setUint16(28,nm.length,true);cd.setUint16(30,0,true);cd.setUint16(32,0,true);cd.setUint16(34,0,true);cd.setUint16(36,0,true);
+    cd.setUint32(38,0,true);cd.setUint32(42,off,true);
+    central.push(new Uint8Array(cd.buffer),nm);
+    off+=30+nm.length+sz;
+  }
+  let cdSize=0;central.forEach(p=>cdSize+=p.length);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+  e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+if(typeof window!=="undefined")window.__zip={makeZip,crc32};
+
+// ---------- UI ----------
+const cards=[];
+function buildCards(){
+  for(const v of V){
+    const card=document.createElement("div");card.className="card";
+    const stage=document.createElement("div");stage.className="stage"+(v.g==="mono"?" sq":"");
+    const cv=document.createElement("canvas");stage.appendChild(cv);
+    const foot=document.createElement("div");foot.className="foot";
+    foot.innerHTML='<b>'+v.label+'</b><div class="btns"><button class="dl" data-bg="0">PNG clear</button><button class="dl" data-bg="1">PNG + bg</button></div>';
+    card.appendChild(stage);card.appendChild(foot);
+    if(v.custom){
+      const cu=document.createElement("div");cu.className="custom";
+      cu.innerHTML='Ink <input type="color" id="cFill"> Background <input type="color" id="cBg">';
+      card.appendChild(cu);
+    }
+    foot.querySelectorAll(".dl").forEach(b=>b.onclick=async()=>{
+      const withBg=b.dataset.bg==="1";
+      const blob=await toBlob(exportCanvas(v,withBg));
+      saveBlob(blob,slug()+"-"+v.id+(withBg?"-bg":"-transparent")+".png");
+      toast("Saved "+v.label);
+    });
+    $("g-"+v.g).appendChild(card);
+    cards.push({v,cv,stage});
+  }
+  $("cFill").value=S.cFill;$("cBg").value=S.cBg;
+  $("cFill").oninput=e=>{S.cFill=e.target.value;save();refresh();};
+  $("cBg").oninput=e=>{S.cBg=e.target.value;save();refresh();};
+}
+function drawPreviews(){
+  for(const {v,cv,stage} of cards){
+    const r=stage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+    const W=Math.max(200,Math.round(r.width*dpr)),H=Math.max(100,Math.round(r.height*dpr));
+    const bg=variantBg(v);
+    stage.style.backgroundColor=bg||"#fff";
+    stage.style.backgroundImage=bg?"none":"";
+    const c=render(v,W,H,false);
+    cv.width=W;cv.height=H;cv.getContext("2d").drawImage(c,0,0);
+  }
+}
+function drawMockups(){
+  const black=V.find(x=>x.id==="classic-black"),mono=V.find(x=>x.id==="mono-white-black");
+  const logo=trim(render(black,1600,800,false),0.04).toDataURL("image/png");
+  ["m-card","m-store","m-social","m-sig"].forEach(id=>$(id).src=logo);
+  $("m-av").src=render(mono,400,400,true).toDataURL("image/png");
+  $("c-email").textContent="✉  "+S.email;$("c-phone").textContent="☎  "+S.phone;$("c-web").textContent="⌂  "+S.web;
+  $("s-line").textContent=[S.phone,S.web].filter(Boolean).join("  ·  ");
+}
+let raf=0;
+function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(async()=>{
+  try{await document.fonts.load(fontStr(80,S.font),displayName()+iniText());}catch(e){}
+  drawPreviews();drawMockups();});}
+
+function buildControls(){
+  const box=$("fonts");
+  FONTS.forEach(([f,tag])=>{
+    const b=document.createElement("button");b.className="chip"+(f===S.font?" on":"");
+    b.style.fontFamily='"'+f+'", cursive';if(ITALIC[f])b.style.fontStyle="italic";
+    b.innerHTML="Aa<small>"+tag+"</small>";b.title=f;
+    b.onclick=()=>{S.font=f;save();box.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));refresh();};
+    box.appendChild(b);
+  });
+  const seg=(id,key)=>{const el=$(id);el.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.v===S[key]);
+    b.onclick=()=>{S[key]=b.dataset.v;save();el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));refresh();};});};
+  seg("caseSeg","cs");seg("joinSeg","join");
+  $("name").value=S.name;$("ini").value=S.ini;$("thick").value=S.thick;
+  $("name").oninput=e=>{S.name=e.target.value;if(!S.iniTouched){S.ini=autoInitials(S.name);$("ini").value=S.ini;}save();refresh();};
+  $("ini").oninput=e=>{S.ini=e.target.value.toUpperCase();S.iniTouched=!!e.target.value;save();refresh();};
+  $("thick").oninput=e=>{S.thick=+e.target.value;save();refresh();};
+  [["f-email","email"],["f-phone","phone"],["f-web","web"]].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=e=>{S[k]=e.target.value;save();drawMockups();};});
+  $("all").onclick=async()=>{
+    const btn=$("all");btn.disabled=true;const old=btn.innerHTML;
+    try{
+      const files=[];let i=0;
+      for(const v of V){
+        i++;btn.textContent="Making "+i+" of "+V.length+"…";
+        for(const withBg of [false,true]){
+          const blob=await toBlob(exportCanvas(v,withBg));
+          files.push({name:(v.g==="mono"?"monograms/":v.g==="grad"?"gradients/":"solid/")+v.id+(withBg?"-bg":"-transparent")+".png",data:new Uint8Array(await blob.arrayBuffer())});
+        }
+        await new Promise(r=>setTimeout(r,0));
+      }
+      saveBlob(makeZip(files),slug()+"-logos.zip");
+      toast("Saved "+files.length+" files");
+    }catch(e){toast("Something went wrong. Try one logo at a time.");}
+    btn.disabled=false;btn.innerHTML=old;
+  };
+}
+buildControls();buildCards();refresh();
+document.fonts.ready.then(refresh);
+window.addEventListener("resize",refresh);
+</script>
+</body>
+</html>
