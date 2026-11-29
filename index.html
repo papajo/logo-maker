@@ -78,6 +78,7 @@ h2{font-size:22px;text-align:center;margin:30px 0 14px;font-weight:800}
 .new{font-size:11px;vertical-align:middle;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:3px 8px;border-radius:999px;margin-left:6px}
 .grid.stick{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .grid.stick .stage{background-color:#f1f5f9}
+.anout{padding:0 12px}.anout:empty{display:none}.anout img,.anout video{display:block;width:100%;max-width:280px;margin:12px auto 8px;border-radius:12px;border:1px solid var(--line)}.anout .btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .grid.ads{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-items:start}
 </style>
 </head>
@@ -129,6 +130,15 @@ h2{font-size:22px;text-align:center;margin:30px 0 14px;font-weight:800}
   <p class="sub">6 moods, 512×512 transparent PNGs. The size WhatsApp stickers use.</p>
   <div class="grid stick" id="g-stick"></div>
   <div style="text-align:center;margin-top:12px"><button class="dl" id="stick-all" style="padding:10px 16px;font-size:14px">Download 6 stickers (ZIP)</button></div>
+
+  <h2 id="animated">Animated Mascot <span class="new">New</span></h2>
+  <p class="sub">Your mascot waves, hops and blinks. Save it as a GIF or a short video for posts, stories and chats.</p>
+  <div class="panel">
+    <div class="row"><div><label>Motion</label><div class="seg" id="an-motion"></div></div>
+      <div><label>Sticker words</label><div class="seg" id="an-cap"></div></div></div>
+  </div>
+  <div class="grid" id="g-anim"></div>
+  <p class="note">GIF works everywhere. Video saves as MP4 on iPhone and WebM on most other browsers. Making a GIF takes a few seconds.</p>
 
   <h2 id="ads">Cartoon Ad Maker <span class="new">New</span></h2>
   <p class="sub">Your mascot, your logo and your message, in a ready-to-post ad. 3 real sizes.</p>
@@ -383,6 +393,7 @@ function drawMockups(){
   $("s-line").textContent=[S.phone,S.web].filter(Boolean).join("  ·  ");
 }
 let raf=0;
+let refT=0;function refreshSoon(){clearTimeout(refT);refT=setTimeout(refresh,250);}
 function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(async()=>{
   try{await document.fonts.load(fontStr(80,S.font),displayName()+iniText());}catch(e){}
   try{await document.fonts.load('600 40px Fredoka');}catch(e){}
@@ -401,9 +412,9 @@ function buildControls(){
     b.onclick=()=>{S[key]=b.dataset.v;save();el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));refresh();};});};
   seg("caseSeg","cs");seg("joinSeg","join");
   $("name").value=S.name;$("ini").value=S.ini;$("thick").value=S.thick;
-  $("name").oninput=e=>{S.name=e.target.value;if(!S.iniTouched){S.ini=autoInitials(S.name);$("ini").value=S.ini;}save();refresh();};
-  $("ini").oninput=e=>{S.ini=e.target.value.toUpperCase();S.iniTouched=!!e.target.value;save();refresh();};
-  $("thick").oninput=e=>{S.thick=+e.target.value;save();refresh();};
+  $("name").oninput=e=>{S.name=e.target.value;if(!S.iniTouched){S.ini=autoInitials(S.name);$("ini").value=S.ini;}save();refreshSoon();};
+  $("ini").oninput=e=>{S.ini=e.target.value.toUpperCase();S.iniTouched=!!e.target.value;save();refreshSoon();};
+  $("thick").oninput=e=>{S.thick=+e.target.value;save();refreshSoon();};
   [["f-email","email"],["f-phone","phone"],["f-web","web"]].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=e=>{S[k]=e.target.value;save();drawMockups();};});
   $("all").onclick=async()=>{
     const btn=$("all");btn.disabled=true;const old=btn.innerHTML;
@@ -489,7 +500,7 @@ function drawProp(c,p,x,y){
 // mood overrides for sticker pack
 function drawMascot(c,M,mood){
   mood=mood||{};const kind=M.kind,person=kind==="person";
-  const eyes=mood.eyes||M.eyes,mouth=mood.mouth||M.mouth,glasses=mood.glasses||M.glasses,prop=mood.prop!==undefined?mood.prop:M.prop;
+  const eyes=mood.blink?"sleepy":(mood.eyes||M.eyes),mouth=mood.mouth||M.mouth,glasses=mood.glasses||M.glasses,prop=mood.prop!==undefined?mood.prop:M.prop;
   const pose=mood.pose||"wave";
   const fur=M.skin,shirt=M.shirt,pants=hexMix(shirt,"#111827",.55),light=hexMix(fur,"#ffffff",.6);
   const HX=500,HY=400;
@@ -502,7 +513,7 @@ function drawMascot(c,M,mood){
   // arms behind torso (shoulders)
   let LH,RH;
   if(pose==="sign"){LH=[250,735];RH=[750,735];}
-  else{RH=[772,520];LH=prop==="none"?[322,808]:[318,780];}
+  else{RH=[772,520];if(mood.wave){const a=mood.wave,dx=160,dy=-145;RH=[612+dx*Math.cos(a)-dy*Math.sin(a),665+dx*Math.sin(a)+dy*Math.cos(a)];}LH=prop==="none"?[322,808]:[318,780];}
   limb(c,612,665,RH[0],RH[1],shirt);limb(c,388,665,LH[0],LH[1],shirt);
   // torso
   c.beginPath();c.moveTo(380,630);c.bezierCurveTo(425,598,575,598,620,630);c.bezierCurveTo(640,700,655,780,660,825);c.quadraticCurveTo(662,858,630,860);
@@ -577,7 +588,7 @@ function drawMascot(c,M,mood){
   // prop + hands
   if(pose!=="sign"&&prop!=="none")drawProp(c,prop,LH[0]-20,LH[1]-30);
   EL(c,RH[0],RH[1],38,38);FS(c,fur);
-  if(pose==="wave"){c.beginPath();c.arc(RH[0]-10,RH[1]+10,92,-1.15,-.35);c.lineWidth=11;c.strokeStyle=OUTL;c.stroke();c.beginPath();c.arc(RH[0]-10,RH[1]+10,122,-1.05,-.45);c.stroke();}
+  if(pose==="wave"&&!mood.anim){c.beginPath();c.arc(RH[0]-10,RH[1]+10,92,-1.15,-.35);c.lineWidth=11;c.strokeStyle=OUTL;c.stroke();c.beginPath();c.arc(RH[0]-10,RH[1]+10,122,-1.05,-.45);c.stroke();}
   if(pose!=="sign"){EL(c,LH[0],LH[1],38,38);FS(c,fur);}
   if(pose==="sign"){
     c.save();c.translate(0,0);RR(c,170,700,660,230,34);FS(c,"#fff7e6",16);
@@ -787,7 +798,7 @@ function buildV2(){
   const A=S.ad;
   segInto($("a-style"),[["sunburst","Sunburst"],["dots","Polka dots"],["clean","Clean"]],()=>A.style,v=>A.style=v);
   segInto($("a-theme"),Object.entries(THEMES).map(([k,t])=>[k,t.label]),()=>A.theme,v=>A.theme=v);
-  [["a-head","head"],["a-sub","sub"],["a-cta","cta"],["a-web","web"]].forEach(([id,k])=>{$(id).value=A[k];$(id).oninput=e=>{A[k]=e.target.value;save();refresh2();};});
+  [["a-head","head"],["a-sub","sub"],["a-cta","cta"],["a-web","web"]].forEach(([id,k])=>{$(id).value=A[k];$(id).oninput=e=>{A[k]=e.target.value;save();refresh2Soon();};});
   if(!A.web)$("a-web").placeholder=S.web;
   for(const ad of ADS){const r=cardInto($("g-ads"),ad.label+" · "+ad.W+"×"+ad.H,false,()=>savePng(renderAd(ad),slug()+"-ad-"+ad.id+"-"+ad.W+"x"+ad.H+".png",ad.label),null,ad.W+"/"+ad.H);
     v2cards.push({kind:"ad",ad,...r});}
@@ -796,7 +807,7 @@ function buildV2(){
 }
 function buildV2Controls(){["m-kind","m-skin","m-hair","m-hairc","m-eyes","m-mouth","m-glasses","m-hat","m-prop","m-shirt","m-chest","m-outline"].forEach(id=>$(id).innerHTML="");
   const keep=document.querySelectorAll("#g-masc .card,#g-stick .card,#g-ads .card");keep.forEach(e=>e.remove());v2cards.length=0;buildV2();}
-let raf2=0;
+let raf2=0,ref2T=0;function refresh2Soon(){clearTimeout(ref2T);ref2T=setTimeout(refresh2,250);}
 function refresh2(){cancelAnimationFrame(raf2);raf2=requestAnimationFrame(()=>{
   for(const it of v2cards){const r=it.stage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
     const W=Math.max(160,Math.round(r.width*dpr)),H=Math.max(80,Math.round(r.height*dpr));
@@ -806,10 +817,174 @@ function refresh2(){cancelAnimationFrame(raf2);raf2=requestAnimationFrame(()=>{
     else if(it.kind==="st"){img=renderSticker(it.md,W);}
     else{it.stage.style.backgroundImage="none";img=renderAd(it.ad,W,Math.round(W*it.ad.H/it.ad.W));}
     it.cv.width=img.width;it.cv.height=img.height;it.cv.getContext("2d").drawImage(img,0,0);}
+  refreshAnim();
 });}
+
+// =================== ANIMATED MASCOT (v3) ===================
+const AN_N=24,AN_CS=8; // 24 frames x 0.08s = ~1.9s loop
+S.anim=Object.assign({motion:"both",cap:"Hi!"},S.anim||{});
+function animPose(i){const t=i/AN_N,mo=S.anim.motion;
+  return {wave:mo!=="hop"?Math.sin(t*Math.PI*4)*0.42:0,hop:mo!=="wave"?Math.abs(Math.sin(t*Math.PI*2)):0,blink:i===17||i===18};}
+function bboxOf(c){const W=c.width,H=c.height,d=c.getContext("2d").getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y+=2){const r=y*W*4;for(let x=0;x<W;x+=2){if(d[r+x*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}}
+  return x1<0?null:{x0,y0,x1:x1+2,y1:y1+2};}
+// raw (untrimmed) mascot frames, all with one shared crop box so nothing jitters
+function animMascots(size,sticker){
+  const raws=[],box={x0:1e9,y0:1e9,x1:-1,y1:-1};
+  for(let i=0;i<AN_N;i++){const p=animPose(i);const c=document.createElement("canvas");c.width=size;c.height=size;const x=c.getContext("2d");
+    x.scale(size/1000,size/1000);drawMascot(x,S.m,{anim:true,wave:p.wave,blink:p.blink});
+    raws.push({c,p});
+    if(i%3===0||p.blink){const b=bboxOf(c);if(b){box.x0=Math.min(box.x0,b.x0);box.y0=Math.min(box.y0,b.y0);box.x1=Math.max(box.x1,b.x1);box.y1=Math.max(box.y1,b.y1);}}}
+  if(box.x1<0)Object.assign(box,{x0:0,y0:0,x1:size,y1:size});
+  // crop every frame to the shared box first (much faster), then add the sticker edge
+  const pad=Math.round(size*0.01),bw=box.x1-box.x0+pad*2,bh=box.y1-box.y0+pad*2;
+  for(const r of raws){const k=document.createElement("canvas");k.width=bw;k.height=bh;k.getContext("2d").drawImage(r.c,box.x0-pad,box.y0-pad,bw,bh,0,0,bw,bh);
+    r.c=sticker?fastSticker(k,size*0.022):k;}
+  const w=raws[0].c.width,h=raws[0].c.height;
+  return {raws,box:{x0:0,y0:0,x1:w,y1:h}};}
+// same look as stickerize(), but blurs the shadow once instead of 24 times
+function fastSticker(src,border){
+  const b=Math.round(border),W=src.width+b*2,H=src.height+b*2;
+  const sil=document.createElement("canvas");sil.width=src.width;sil.height=src.height;const sx=sil.getContext("2d");
+  sx.drawImage(src,0,0);sx.globalCompositeOperation="source-in";sx.fillStyle="#ffffff";sx.fillRect(0,0,sil.width,sil.height);
+  const e=document.createElement("canvas");e.width=W;e.height=H;const ex=e.getContext("2d");
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;ex.drawImage(sil,b+Math.cos(a)*b,b+Math.sin(a)*b);}
+  const o=document.createElement("canvas");o.width=W;o.height=H;const ox=o.getContext("2d");
+  ox.save();ox.shadowColor="rgba(0,0,0,.18)";ox.shadowBlur=b*.6;ox.shadowOffsetY=b*.25;ox.drawImage(e,0,0);ox.restore();
+  ox.drawImage(e,0,0);ox.drawImage(src,b,b);return o;}
+// draw one frame: mascot in a box (bx,by,bw,bh), hopping and squashing, plus a ground shadow
+function drawAnimMascot(x,set,i,bx,by,bw,bh,shadow){
+  const {raws,box}=set,{c,p}=raws[i],cw=box.x1-box.x0,ch=box.y1-box.y0;
+  const lift=bh*0.09,s=Math.min(bw/cw,(bh-lift)/ch),dw=cw*s,dh=ch*s;
+  const k=Math.max(0,1-p.hop/0.22),sy=1-0.07*k,sx=1+0.05*k,up=p.hop*lift;
+  const cx=bx+bw/2,base=by+bh;
+  if(shadow){x.save();x.beginPath();x.ellipse(cx,base-dh*0.012,dw*0.3*(1-p.hop*0.3),dh*0.035*(1-p.hop*0.3),0,0,Math.PI*2);x.fillStyle="rgba(43,33,24,"+(0.16-p.hop*0.06)+")";x.fill();x.restore();}
+  x.save();x.translate(cx,base-up);x.scale(sx,sy);x.drawImage(c,box.x0,box.y0,cw,ch,-dw/2,-dh,dw,dh);x.restore();}
+const ANIMS=[
+  {id:"social",label:"Waving logo · 1080×1080",W:1080,H:1080,bg:true},
+  {id:"sticker",label:"Animated sticker · 512×512",W:512,H:512,bg:false}
+];
+function animFrames(A,W){
+  W=W||A.W;const H=W,set=animMascots(A.bg?Math.round(W*0.95):Math.round(W*1.15),!A.bg||S.m.outline),out=[];
+  for(let i=0;i<AN_N;i++){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+    if(A.bg){x.fillStyle=hexMix(S.m.shirt,"#ffffff",.85);x.fillRect(0,0,W,H);
+      drawAnimMascot(x,set,i,W*0.12,H*0.04,W*0.76,H*0.70,true);
+      drawFitted(x,displayName(),S.font,DARK,W/2,H*0.86,W*0.88,H*0.19,S.thick);}
+    else{drawAnimMascot(x,set,i,W*0.06,W*0.02,W*0.88,W*0.78,false);
+      const cap=S.anim.cap;if(cap){const fs=W*.13;x.font="600 "+fs+"px Fredoka, Inter, sans-serif";x.textAlign="center";x.textBaseline="middle";
+        const w=x.measureText(cap).width;if(w>W*.9)x.font="600 "+fs*W*.9/w+"px Fredoka, Inter, sans-serif";
+        const bob=Math.sin(i/AN_N*Math.PI*4)*W*0.008,ty=W*.895+bob;
+        x.lineJoin="round";x.lineWidth=W*.05;x.strokeStyle="#ffffff";x.strokeText(cap,W/2,ty);
+        x.lineWidth=W*.022;x.strokeStyle=OUTL;x.strokeText(cap,W/2,ty);x.fillStyle=S.m.shirt;x.fillText(cap,W/2,ty);}}
+    out.push(c);}
+  return out;}
+
+// ---- tiny GIF89a encoder (own code: median-cut palette + LZW) ----
+function gifPalette(datas,transparent){
+  const hist=new Uint32Array(32768);
+  for(const d of datas)for(let i=0;i<d.length;i+=8){if(transparent&&d[i+3]<128)continue;hist[(d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3)]++;}
+  const keys=[];for(let k=0;k<32768;k++)if(hist[k])keys.push(k);
+  const ch=(k,c)=>c===0?k>>10:c===1?(k>>5)&31:k&31;
+  const max=transparent?255:256;
+  // flat cartoon colours first: the most-used colours get their own exact slot
+  const top=keys.slice().sort((p,q)=>hist[q]-hist[p]).slice(0,Math.min(96,keys.length));
+  const fixed=top.map(k=>[ch(k,0)*8+4,ch(k,1)*8+4,ch(k,2)*8+4]);
+  if(keys.length<=max)return keys.map(k=>[ch(k,0)*8+4,ch(k,1)*8+4,ch(k,2)*8+4]);
+  let boxes=[keys];const cap=max-fixed.length;
+  while(boxes.length<cap){let bi=-1,bs=0,bc=0;
+    boxes.forEach((b,i)=>{if(b.length<2)return;let n=0;for(const k of b)n+=hist[k];
+      for(let c=0;c<3;c++){let lo=31,hi=0;for(const k of b){const v=ch(k,c);if(v<lo)lo=v;if(v>hi)hi=v;}const sc=(hi-lo)*Math.pow(n,0.25);if(sc>bs){bs=sc;bi=i;bc=c;}}});
+    if(bi<0)break;const b=boxes[bi].sort((p,q)=>ch(p,bc)-ch(q,bc));let tot=0;for(const k of b)tot+=hist[k];
+    let acc=0,cut=1;for(let j=0;j<b.length-1;j++){acc+=hist[b[j]];if(acc>=tot/2){cut=j+1;break;}}
+    boxes.splice(bi,1,b.slice(0,cut),b.slice(cut));}
+  const pal=[];for(const b of boxes){let n=0,r=0,g=0,bl=0;for(const k of b){const h=hist[k];n+=h;r+=(ch(k,0)*8+4)*h;g+=(ch(k,1)*8+4)*h;bl+=(ch(k,2)*8+4)*h;}
+    pal.push(n?[Math.round(r/n),Math.round(g/n),Math.round(bl/n)]:[0,0,0]);}
+  return fixed.concat(pal);}
+function gifEncode(datas,W,H,cs,transparent,onProgress){
+  return new Promise(async res=>{
+    const pal=gifPalette(datas,transparent),off=transparent?1:0,lut=new Int16Array(32768).fill(-1);
+    const near=(r,g,b)=>{let bi=0,bd=1e9;for(let j=0;j<pal.length;j++){const p=pal[j],d=(p[0]-r)**2+(p[1]-g)**2+(p[2]-b)**2;if(d<bd){bd=d;bi=j;}}return bi+off;};
+    const bytes=[];const B=v=>bytes.push(v&255),W16=v=>{B(v);B(v>>8);};
+    "GIF89a".split("").forEach(ch=>B(ch.charCodeAt(0)));W16(W);W16(H);B(0xF7);B(0);B(0);
+    const table=[];if(transparent)table.push([0,0,0]);table.push(...pal);while(table.length<256)table.push([0,0,0]);table.forEach(p=>{B(p[0]);B(p[1]);B(p[2]);});
+    [0x21,0xFF,0x0B].forEach(B);"NETSCAPE2.0".split("").forEach(ch=>B(ch.charCodeAt(0)));[3,1,0,0,0].forEach(B);
+    const idx=new Uint8Array(W*H),dict=new Int32Array(4096*256),gen=new Int32Array(4096*256);let g=1;
+    for(let f=0;f<datas.length;f++){const d=datas[f];
+      for(let i=0,p=0;p<idx.length;i+=4,p++){if(transparent&&d[i+3]<128){idx[p]=0;continue;}
+        let r=d[i],gg=d[i+1],b=d[i+2];if(transparent&&d[i+3]<255){const a=d[i+3]/255;r=r*a+255*(1-a)|0;gg=gg*a+255*(1-a)|0;b=b*a+255*(1-a)|0;}
+        const k=(r>>3)<<10|(gg>>3)<<5|(b>>3);let v=lut[k];if(v<0){v=near(r,gg,b);lut[k]=v;}idx[p]=v;}
+      [0x21,0xF9,4].forEach(B);B((transparent?2:1)<<2|(transparent?1:0));W16(cs);B(0);B(0);
+      B(0x2C);W16(0);W16(0);W16(W);W16(H);B(0);
+      // LZW
+      const MIN=8,CLR=256,EOI=257;let size=9,next=258,cur=0,bits=0;const blk=[];
+      const emit=c=>{cur|=c<<bits;bits+=size;while(bits>=8){blk.push(cur&255);cur>>>=8;bits-=8;}};
+      B(MIN);emit(CLR);g++;let pre=idx[0];
+      for(let p=1;p<idx.length;p++){const k=idx[p],key=pre<<8|k;
+        if(gen[key]===g){pre=dict[key];continue;}
+        emit(pre);
+        if(next<4096){if(next>=(1<<size)&&size<12)size++;dict[key]=next++;gen[key]=g;}
+        else{emit(CLR);g++;size=9;next=258;}
+        pre=k;}
+      emit(pre);if(next>=(1<<size)&&size<12)size++;emit(EOI);if(bits>0)blk.push(cur&255);
+      for(let j=0;j<blk.length;j+=255){const n=Math.min(255,blk.length-j);B(n);for(let q=0;q<n;q++)bytes.push(blk[j+q]);}
+      B(0);
+      if(onProgress)onProgress(f+1,datas.length);await new Promise(r=>setTimeout(r,0));}
+    B(0x3B);res(new Blob([new Uint8Array(bytes)],{type:"image/gif"}));});}
+async function makeGif(A,onProgress){
+  const frames=animFrames(A);const datas=frames.map(c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data);
+  return gifEncode(datas,A.W,A.H,AN_CS,!A.bg,onProgress);}
+// video: plays the frames on a canvas and records it (MP4 on iPhone, WebM on most others)
+function videoMime(){if(typeof MediaRecorder==="undefined")return null;
+  for(const m of["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"])try{if(MediaRecorder.isTypeSupported(m))return m;}catch(e){}
+  return null;}
+function makeVideo(A,loops){return new Promise((res,rej)=>{const mime=videoMime();if(!mime)return rej(new Error("no recorder"));
+  const frames=animFrames(A),c=document.createElement("canvas");c.width=A.W;c.height=A.H;const x=c.getContext("2d");
+  const st=c.captureStream(30),rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:4e6}),chunks=[];
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  rec.onstop=()=>res({blob:new Blob(chunks,{type:mime.split(";")[0]}),ext:mime.indexOf("mp4")>=0?"mp4":"webm"});
+  let i=0;const total=AN_N*(loops||3);x.drawImage(frames[0],0,0);rec.start(200);
+  const tick=()=>{x.drawImage(frames[i%AN_N],0,0);i++;if(i<=total)setTimeout(tick,AN_CS*10);else rec.stop();};tick();});}
+
+// ---- UI ----
+const animCards=[];let animTimer=0,animPrev=[],animTick=0;
+function showResult(A,blob,name,kind){
+  const box=$("an-out-"+A.id);box.innerHTML="";const url=URL.createObjectURL(blob);
+  if(kind==="gif"){const im=document.createElement("img");im.src=url;im.alt="your animated mascot";box.appendChild(im);}
+  else{const v=document.createElement("video");v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");box.appendChild(v);}
+  const row=document.createElement("div");row.className="btns";
+  const dl=document.createElement("button");dl.className="dl";dl.textContent="Download";dl.onclick=()=>saveBlob(blob,name);row.appendChild(dl);
+  const file=(typeof File!=="undefined")?new File([blob],name,{type:blob.type}):null;
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){const sh=document.createElement("button");sh.className="dl";sh.textContent="Share / Save to Photos";
+    sh.onclick=()=>navigator.share({files:[file]}).catch(()=>{});row.appendChild(sh);}
+  box.appendChild(row);
+  const p=document.createElement("p");p.className="note";p.textContent=(kind==="gif"?"GIF":"Video")+" ready · "+(blob.size/1048576).toFixed(1)+" MB."+(kind==="gif"?" On iPhone you can also press and hold the picture, then Save to Photos.":"");box.appendChild(p);
+  saveBlob(blob,name);}
+function buildAnim(){
+  segInto($("an-motion"),[["both","Wave + hop"],["wave","Wave"],["hop","Hop"]],()=>S.anim.motion,v=>S.anim.motion=v);
+  segInto($("an-cap"),[["Hi!","Hi!"],["Thank you!","Thank you!"],["Wow!","Wow!"],["Welcome!","Welcome!"],["","No words"]],()=>S.anim.cap,v=>S.anim.cap=v);
+  const g=$("g-anim");g.innerHTML="";animCards.length=0;
+  for(const A of ANIMS){const card=document.createElement("div");card.className="card";
+    card.innerHTML='<div class="stage sq"'+(A.bg?'':' style="background-color:#f1f5f9"')+'><canvas></canvas></div><div class="foot"><b>'+A.label+'</b><div class="btns"></div></div><div class="anout" id="an-out-'+A.id+'"></div>';
+    const bt=card.querySelector(".btns");
+    const gb=document.createElement("button");gb.className="dl";gb.textContent="GIF";
+    gb.onclick=async()=>{gb.disabled=true;try{const blob=await makeGif(A,(n,t)=>{gb.textContent=Math.round(n/t*100)+"%";});
+      showResult(A,blob,slug()+"-mascot-"+A.id+".gif","gif");toast("Saved GIF");}catch(e){toast("Could not make the GIF.");}gb.disabled=false;gb.textContent="GIF";};
+    bt.appendChild(gb);
+    if(A.bg&&videoMime()){const vb=document.createElement("button");vb.className="dl";vb.textContent="Video";
+      vb.onclick=async()=>{vb.disabled=true;vb.textContent="Recording…";try{const r=await makeVideo(A,3);showResult(A,r.blob,slug()+"-mascot-"+A.id+"."+r.ext,"video");toast("Saved video");}
+        catch(e){toast("Video is not supported in this browser. Use GIF.");}vb.disabled=false;vb.textContent="Video";};bt.appendChild(vb);}
+    g.appendChild(card);animCards.push({A,cv:card.querySelector("canvas"),stage:card.querySelector(".stage")});}}
+function refreshAnim(){clearInterval(animTimer);
+  setTimeout(()=>{animPrev=animCards.map(it=>{const r=it.stage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+      const W=Math.max(160,Math.min(560,Math.round(r.width*dpr)));if(it.A.bg)it.stage.style.backgroundImage="none";
+      it.cv.width=W;it.cv.height=W;return animFrames(it.A,W);});
+    const draw=()=>{animCards.forEach((it,j)=>{const f=animPrev[j];if(!f)return;const x=it.cv.getContext("2d");x.clearRect(0,0,it.cv.width,it.cv.height);x.drawImage(f[animTick%AN_N],0,0);});animTick++;};
+    draw();animTimer=setInterval(draw,AN_CS*10);},30);}
+
+if(typeof window!=="undefined")window.__v3={animFrames,ANIMS,makeGif,gifEncode,makeVideo,videoMime,animPose};
 if(typeof window!=="undefined")window.__v2={renderML,ML,renderSticker,MOODS,renderAd,ADS,exportML,mascotCanvas};
 
-buildControls();buildCards();buildV2();refresh();
+buildControls();buildCards();buildV2();buildAnim();refresh();
 document.fonts.ready.then(refresh);
 window.addEventListener("resize",refresh);
 </script>
