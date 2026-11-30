@@ -70,6 +70,9 @@ h2{font-size:22px;text-align:center;margin:30px 0 14px;font-weight:800}
 .big{border:none;border-radius:999px;padding:15px 26px;font:700 17px Inter,sans-serif;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));cursor:pointer;width:min(440px,100%)}
 .big[disabled]{opacity:.6}
 .copy{font-size:11px;color:#9ca3af;text-align:center;margin:14px 0 0;letter-spacing:.02em}
+.playbtn{display:block;width:min(440px,100%);margin:4px auto 28px;text-align:center;border:3px solid #2b2118;border-radius:999px;padding:13px 14px;font:600 16px Fredoka,Inter,sans-serif;color:#2b2118;background:#ffd166;text-decoration:none;box-shadow:0 4px 0 #2b2118}
+.playbtn b{font-weight:600;color:#c2185b}
+.playbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #2b2118}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
@@ -127,6 +130,7 @@ h2{font-size:22px;text-align:center;margin:30px 0 14px;font-weight:800}
     <button class="dl" id="m-random" style="margin-top:14px;padding:10px 14px;font-size:14px">Surprise me</button>
   </div>
   <div class="grid" id="g-masc"></div>
+  <a class="playbtn" id="play-dash" href="game.html" onclick="save()">Play <b>Name Dash</b> with your mascot&nbsp;&rarr;</a>
   <h2>Sticker Pack</h2>
   <p class="sub">6 moods, 512×512 transparent PNGs. The size WhatsApp stickers use.</p>
   <div class="grid stick" id="g-stick"></div>

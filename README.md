@@ -12,6 +12,7 @@ Type your name and get 24 signature-style logos and monograms. Free, no watermar
 - Mascot Studio: build a cartoon mascot (person, cat, dog, bear, bunny or fox) and get 4 mascot logos
 - Sticker pack: your mascot in 6 moods (512 px PNGs + ZIP)
 - Animated mascot: waves, hops and blinks — 1080×1080 GIF or video, plus a 512×512 animated sticker GIF
+- Name Dash: a one-tap mini game starring your mascot — spell your name, level up, share a score card ([play](https://papajo.github.io/logo-maker/game.html))
 - Cartoon ad maker: mascot + headline + logo at 1080×1080, 1080×1920 and 1200×628
 
 One HTML file, no build step. Everything runs in your browser. Nothing is uploaded.
